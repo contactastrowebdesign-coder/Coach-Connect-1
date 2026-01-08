@@ -2,7 +2,7 @@ import { Star, Dumbbell, Home as HomeIcon, TreePine, Check, Calendar, MapPin, Cl
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import heroImage from "@assets/HEADER_1767870310719.png";
-import heroImageMobile from "@assets/HEADER_(1)_1767871085993.png";
+import heroImageMobile from "@assets/HEADER_MOBILE_1767871085993.png";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
