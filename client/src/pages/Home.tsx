@@ -1,5 +1,7 @@
-import { Star, Dumbbell, Home as HomeIcon, TreePine, Check, Calendar, MapPin, Clock } from "lucide-react";
-import { motion } from "framer-motion";
+import { Star, Dumbbell, Home as HomeIcon, TreePine, Check, Calendar, MapPin, Clock, Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import heroImage from "@assets/HEADER_1767870310719.png";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -23,6 +25,92 @@ function SectionBadge({ children }: { children: React.ReactNode }) {
   );
 }
 
+function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Accueil", href: "#" },
+    { name: "Services", href: "#services" },
+    { name: "Abonnements", href: "#subscriptions" },
+    { name: "Lieux", href: "#locations" },
+    { name: "Coach", href: "#coach" },
+    { name: "Contact", href: "#calendar" },
+  ];
+
+  return (
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full px-4">
+      <div className="hidden md:flex items-center justify-between mx-auto min-w-[80vw] max-w-6xl bg-[#222222]/90 backdrop-blur-md rounded-full px-8 py-3 border border-gray-700/50">
+        <div className="text-xl font-bold text-white">
+          COACH<span className="text-[#FF6A00]">FIT</span>
+        </div>
+        
+        <div className="flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              data-testid={`link-nav-${link.name.toLowerCase()}`}
+              className="text-gray-300 hover:text-[#FF6A00] transition-colors text-sm font-medium"
+            >
+              {link.name}
+            </a>
+          ))}
+        </div>
+        
+        <button 
+          data-testid="button-nav-join"
+          className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-sm font-semibold px-6 py-2 rounded-full transition-all duration-300"
+        >
+          Rejoindre
+        </button>
+      </div>
+
+      <div className="md:hidden flex items-center justify-between bg-[#222222]/90 backdrop-blur-md rounded-2xl px-5 py-3 border border-gray-700/50">
+        <div className="text-lg font-bold text-white">
+          COACH<span className="text-[#FF6A00]">FIT</span>
+        </div>
+        
+        <button
+          data-testid="button-menu-toggle"
+          onClick={() => setIsOpen(!isOpen)}
+          className="text-white p-2"
+        >
+          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="md:hidden mt-2 bg-[#222222]/95 backdrop-blur-md rounded-2xl p-6 border border-gray-700/50"
+          >
+            <div className="flex flex-col gap-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="text-gray-300 hover:text-[#FF6A00] transition-colors text-base font-medium py-2"
+                >
+                  {link.name}
+                </a>
+              ))}
+              <button 
+                className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-all duration-300 mt-2"
+              >
+                Rejoindre
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+}
+
 function HeroSection() {
   const reviews = [
     { id: 1, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" },
@@ -34,76 +122,81 @@ function HeroSection() {
   return (
     <section 
       data-testid="section-hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center overflow-hidden"
       style={{
-        background: "linear-gradient(to bottom, rgba(34, 34, 34, 0.7), rgba(34, 34, 34, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover no-repeat"
+        backgroundImage: `url(${heroImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center right'
       }}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#222222]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#222222] via-[#222222]/70 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#222222]/50" />
       
       <motion.div 
-        className="relative z-10 max-w-5xl mx-auto px-6 text-center"
+        className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-24"
         initial="initial"
         animate="animate"
         variants={staggerContainer}
       >
-        <motion.p 
-          className="text-[#FF6A00] text-lg font-medium tracking-widest uppercase mb-6"
-          variants={fadeInUp}
-        >
-          Votre transformation commence ici
-        </motion.p>
-        
-        <motion.h1 
-          className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight"
-          variants={fadeInUp}
-        >
-          DÉPASSEZ VOS
-          <br />
-          <span className="text-stroke">LIMITES</span>
-        </motion.h1>
-        
-        <motion.p 
-          className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed"
-          variants={fadeInUp}
-        >
-          Un coaching personnalisé pour atteindre vos objectifs. 
-          Que vous soyez débutant ou confirmé, je vous accompagne vers la meilleure version de vous-même.
-        </motion.p>
-        
-        <motion.button 
-          data-testid="button-join"
-          className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-lg font-semibold px-10 py-4 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#FF6A00]/30"
-          variants={fadeInUp}
-        >
-          Nous Rejoindre
-        </motion.button>
-        
-        <motion.div 
-          className="mt-16 flex flex-col items-center gap-4"
-          variants={fadeInUp}
-        >
-          <div className="flex items-center gap-2">
-            <div className="flex -space-x-3">
+        <div className="max-w-xl">
+          <motion.p 
+            className="text-[#FF6A00] text-sm font-medium tracking-widest uppercase mb-4"
+            variants={fadeInUp}
+          >
+            Votre salle de sport sur Manduel
+          </motion.p>
+          
+          <motion.h1 
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight"
+            variants={fadeInUp}
+          >
+            TOUT CE DONT VOUS AVEZ <span className="text-[#FF6A00]">BESOIN</span>
+            <br />
+            POUR DEVENIR <span className="text-[#FF6A00]">FIT</span>
+          </motion.h1>
+          
+          <motion.p 
+            className="text-base md:text-lg text-gray-300 max-w-lg mb-8 leading-relaxed"
+            variants={fadeInUp}
+          >
+            Un coaching personnalisé pour atteindre vos objectifs. 
+            Que vous soyez débutant ou confirmé, je vous accompagne vers la meilleure version de vous-même.
+          </motion.p>
+          
+          <motion.button 
+            data-testid="button-join"
+            className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-sm font-semibold px-10 py-2.5 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#FF6A00]/30"
+            variants={fadeInUp}
+          >
+            Nous Rejoindre
+          </motion.button>
+          
+          <motion.div 
+            className="mt-10 flex items-center gap-4"
+            variants={fadeInUp}
+          >
+            <div className="flex -space-x-2">
               {reviews.map((review) => (
                 <img 
                   key={review.id}
                   src={review.image}
                   alt="Client"
-                  className="w-12 h-12 rounded-full border-2 border-[#FF6A00] object-cover"
+                  className="w-9 h-9 rounded-full border-2 border-gray-500/50 object-cover"
                 />
               ))}
             </div>
-            <div className="flex gap-1 ml-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-[#FF6A00] text-[#FF6A00]" />
-              ))}
+            <div className="flex items-center gap-3">
+              <div className="flex gap-0.5">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                ))}
+              </div>
+              <p className="text-gray-400 text-sm">
+                <span className="text-white font-medium">+15 avis</span> de clients satisfaits
+              </p>
             </div>
-          </div>
-          <p className="text-gray-400 text-lg">
-            <span className="text-white font-semibold">+15 avis</span> de clients satisfaits
-          </p>
-        </motion.div>
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );
@@ -143,6 +236,7 @@ function ServicesSection() {
 
   return (
     <section 
+      id="services"
       data-testid="section-services"
       className="relative py-24 overflow-hidden"
       style={{
@@ -237,7 +331,7 @@ function SubscriptionsSection() {
   ];
 
   return (
-    <section data-testid="section-subscriptions" className="py-24 bg-[#222222]">
+    <section id="subscriptions" data-testid="section-subscriptions" className="py-24 bg-[#222222]">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div 
           className="text-center mb-16"
@@ -294,7 +388,7 @@ function SubscriptionsSection() {
               <button 
                 data-testid={`button-subscribe-${plan.id}`}
                 className={`
-                  w-full py-4 rounded-full font-semibold transition-all duration-300
+                  w-full py-2.5 rounded-full font-semibold transition-all duration-300
                   ${plan.popular 
                     ? 'bg-[#FF6A00] text-white hover:bg-[#e55f00]' 
                     : 'bg-transparent border-2 border-[#FF6A00] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white'
@@ -337,7 +431,7 @@ function LocationsSection() {
   ];
 
   return (
-    <section data-testid="section-locations" className="py-24 bg-[#1a1a1a]">
+    <section id="locations" data-testid="section-locations" className="py-24 bg-[#1a1a1a]">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div 
           className="text-center mb-16"
@@ -409,7 +503,7 @@ function QuoteSection() {
 
 function CoachSection() {
   return (
-    <section data-testid="section-coach" className="py-24 bg-[#1a1a1a]">
+    <section id="coach" data-testid="section-coach" className="py-24 bg-[#1a1a1a]">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div 
           className="text-center mb-16"
@@ -484,7 +578,7 @@ function CoachSection() {
 
 function CalendarSection() {
   return (
-    <section data-testid="section-calendar" className="py-24 bg-[#222222]">
+    <section id="calendar" data-testid="section-calendar" className="py-24 bg-[#222222]">
       <div className="max-w-4xl mx-auto px-6">
         <motion.div 
           className="text-center mb-16"
@@ -579,6 +673,7 @@ function Footer() {
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#222222]">
+      <Navbar />
       <HeroSection />
       <ServicesSection />
       <SubscriptionsSection />
