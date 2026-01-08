@@ -168,7 +168,7 @@ function HeroSection() {
           </motion.h1>
           
           <motion.p 
-            className="text-sm md:text-lg text-gray-300 max-w-lg mb-5 md:mb-8 leading-relaxed max-md:mx-auto"
+            className="hidden min-[400px]:block text-sm md:text-lg text-gray-300 max-w-lg mb-5 md:mb-8 leading-relaxed max-md:mx-auto"
             variants={fadeInUp}
           >
             Un coaching personnalisé pour atteindre vos objectifs. 
