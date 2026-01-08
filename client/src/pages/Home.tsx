@@ -2,6 +2,7 @@ import { Star, Dumbbell, Home as HomeIcon, TreePine, Check, Calendar, MapPin, Cl
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import heroImage from "@assets/HEADER_1767870310719.png";
+import heroImageMobile from "@assets/HEADER_(1)_1767871085993.png";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -122,18 +123,30 @@ function HeroSection() {
   return (
     <section 
       data-testid="section-hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
-      style={{
-        backgroundImage: `url(${heroImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center right'
-      }}
+      className="relative min-h-screen flex items-start md:items-center overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-[#222222] via-[#222222]/70 to-transparent" />
+      <div 
+        className="absolute inset-0 hidden md:block"
+        style={{
+          backgroundImage: `url(${heroImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center right'
+        }}
+      />
+      <div 
+        className="absolute inset-0 md:hidden"
+        style={{
+          backgroundImage: `url(${heroImageMobile})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom'
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#222222] via-[#222222]/70 to-transparent hidden md:block" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#222222] via-[#222222]/60 to-transparent md:hidden" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#222222]/50" />
       
       <motion.div 
-        className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-24"
+        className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-[25vh] md:pt-24"
         initial="initial"
         animate="animate"
         variants={staggerContainer}
