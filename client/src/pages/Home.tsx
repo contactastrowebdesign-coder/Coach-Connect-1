@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import heroImage from "@assets/HEADER_1767870310719.png";
 import heroImageMobile from "@assets/HEADER_MOBILE_1767871085993.png";
+import servicesBg from "@assets/SECTION_1_1767871776745.png";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -145,7 +146,7 @@ function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#222222]/50 hidden md:block" />
       
       <motion.div 
-        className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-24 md:pt-24"
+        className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-32 md:pt-24"
         initial="initial"
         animate="animate"
         variants={staggerContainer}
@@ -159,12 +160,11 @@ function HeroSection() {
           </motion.p>
           
           <motion.h1 
-            className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight"
+            className="text-xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight"
             variants={fadeInUp}
           >
-            TOUT CE DONT VOUS AVEZ <span className="text-[#FF6A00]">BESOIN</span>
-            <br />
-            POUR DEVENIR <span className="text-[#FF6A00]">FIT</span>
+            <span className="md:hidden">TOUT CE DONT VOUS AVEZ <span className="text-[#FF6A00]">BESOIN</span> POUR DEVENIR <span className="text-[#FF6A00]">FIT</span></span>
+            <span className="hidden md:inline">TOUT CE DONT VOUS AVEZ <span className="text-[#FF6A00]">BESOIN</span><br />POUR DEVENIR <span className="text-[#FF6A00]">FIT</span></span>
           </motion.h1>
           
           <motion.p 
@@ -252,7 +252,9 @@ function ServicesSection() {
       data-testid="section-services"
       className="relative py-24 overflow-hidden"
       style={{
-        background: "linear-gradient(to bottom, rgba(34, 34, 34, 0.95), rgba(34, 34, 34, 0.98)), url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1920&q=80') center/cover no-repeat fixed"
+        backgroundImage: `url(${servicesBg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center'
       }}
     >
       <div className="max-w-7xl mx-auto px-6">
