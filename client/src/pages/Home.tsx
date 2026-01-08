@@ -4,6 +4,7 @@ import { useState } from "react";
 import heroImage from "@assets/HEADER_1767870310719.png";
 import heroImageMobile from "@assets/HEADER_MOBILE_1767871085993.png";
 import servicesBg from "@assets/SECTION_1_1767871776745.png";
+import logo from "@assets/Rectangle_11_1767872013412.png";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -41,10 +42,8 @@ function Navbar() {
 
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full px-4">
-      <div className="hidden md:flex items-center justify-between mx-auto min-w-[80vw] max-w-6xl bg-[#222222]/90 backdrop-blur-md rounded-full px-8 py-3 border border-gray-700/50">
-        <div className="text-xl font-bold text-white">
-          COACH<span className="text-[#FF6A00]">FIT</span>
-        </div>
+      <div className="hidden md:flex items-center justify-between mx-auto min-w-[80vw] max-w-6xl bg-[#222222]/90 backdrop-blur-md rounded-full px-8 py-2 border border-gray-700/50">
+        <img src={logo} alt="Chez Alka Coaching" className="h-10 w-auto" />
         
         <div className="flex items-center gap-8">
           {navLinks.map((link) => (
@@ -67,10 +66,8 @@ function Navbar() {
         </button>
       </div>
 
-      <div className="md:hidden flex items-center justify-between bg-[#222222]/90 backdrop-blur-md rounded-2xl px-5 py-3 border border-gray-700/50">
-        <div className="text-lg font-bold text-white">
-          COACH<span className="text-[#FF6A00]">FIT</span>
-        </div>
+      <div className="md:hidden flex items-center justify-between bg-[#222222]/90 backdrop-blur-md rounded-2xl px-4 py-2 border border-gray-700/50">
+        <img src={logo} alt="Chez Alka Coaching" className="h-9 w-auto" />
         
         <button
           data-testid="button-menu-toggle"
@@ -665,9 +662,7 @@ function Footer() {
   return (
     <footer className="py-12 bg-[#1a1a1a] border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-6 text-center">
-        <div className="text-2xl font-bold text-white mb-4">
-          COACH<span className="text-[#FF6A00]">FIT</span>
-        </div>
+        <img src={logo} alt="Chez Alka Coaching" className="h-14 w-auto mx-auto mb-4" />
         <p className="text-gray-400 mb-8">
           Votre transformation commence ici
         </p>
