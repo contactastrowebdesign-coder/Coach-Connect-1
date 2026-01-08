@@ -173,7 +173,7 @@ function HeroSection() {
           </motion.p>
           
           <motion.div 
-            className="mb-5 md:mb-0 md:mt-10 flex items-center gap-3 md:gap-4 max-md:justify-center"
+            className="mb-5 md:mb-8 md:mt-0 flex items-center gap-3 md:gap-4 max-md:justify-center"
             variants={fadeInUp}
           >
             <div className="flex -space-x-2">
@@ -200,7 +200,7 @@ function HeroSection() {
           
           <motion.button 
             data-testid="button-join"
-            className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-xs md:text-sm font-semibold px-8 md:px-10 py-2 md:py-2.5 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#FF6A00]/30"
+            className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-xs md:text-sm font-semibold px-8 md:px-10 py-2 md:py-2.5 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#FF6A00]/30 md:mt-4"
             variants={fadeInUp}
           >
             Nous Rejoindre
