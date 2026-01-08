@@ -142,25 +142,24 @@ function HeroSection() {
         }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#222222] via-[#222222]/70 to-transparent hidden md:block" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#222222] via-[#222222]/60 to-transparent md:hidden" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#222222]/50" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#222222]/50 hidden md:block" />
       
       <motion.div 
-        className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-[25vh] md:pt-24"
+        className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-24 md:pt-24"
         initial="initial"
         animate="animate"
         variants={staggerContainer}
       >
-        <div className="max-w-xl">
+        <div className="max-w-xl md:max-w-xl max-md:mx-auto max-md:text-center">
           <motion.p 
-            className="text-[#FF6A00] text-sm font-medium tracking-widest uppercase mb-4"
+            className="text-[#FF6A00] text-xs md:text-sm font-medium tracking-widest uppercase mb-3 md:mb-4"
             variants={fadeInUp}
           >
             Votre salle de sport sur Manduel
           </motion.p>
           
           <motion.h1 
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight"
+            className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight"
             variants={fadeInUp}
           >
             TOUT CE DONT VOUS AVEZ <span className="text-[#FF6A00]">BESOIN</span>
@@ -169,23 +168,15 @@ function HeroSection() {
           </motion.h1>
           
           <motion.p 
-            className="text-base md:text-lg text-gray-300 max-w-lg mb-8 leading-relaxed"
+            className="text-sm md:text-lg text-gray-300 max-w-lg mb-5 md:mb-8 leading-relaxed max-md:mx-auto"
             variants={fadeInUp}
           >
             Un coaching personnalisé pour atteindre vos objectifs. 
             Que vous soyez débutant ou confirmé, je vous accompagne vers la meilleure version de vous-même.
           </motion.p>
           
-          <motion.button 
-            data-testid="button-join"
-            className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-sm font-semibold px-10 py-2.5 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#FF6A00]/30"
-            variants={fadeInUp}
-          >
-            Nous Rejoindre
-          </motion.button>
-          
           <motion.div 
-            className="mt-10 flex items-center gap-4"
+            className="mb-5 md:mb-0 md:mt-10 flex items-center gap-3 md:gap-4 max-md:justify-center"
             variants={fadeInUp}
           >
             <div className="flex -space-x-2">
@@ -194,21 +185,29 @@ function HeroSection() {
                   key={review.id}
                   src={review.image}
                   alt="Client"
-                  className="w-9 h-9 rounded-full border-2 border-gray-500/50 object-cover"
+                  className="w-7 h-7 md:w-9 md:h-9 rounded-full border-2 border-gray-500/50 object-cover"
                 />
               ))}
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 md:gap-3">
               <div className="flex gap-0.5">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  <Star key={i} className="w-3 h-3 md:w-4 md:h-4 fill-yellow-400 text-yellow-400" />
                 ))}
               </div>
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-400 text-xs md:text-sm">
                 <span className="text-white font-medium">+15 avis</span> de clients satisfaits
               </p>
             </div>
           </motion.div>
+          
+          <motion.button 
+            data-testid="button-join"
+            className="bg-[#FF6A00] hover:bg-[#e55f00] text-white text-xs md:text-sm font-semibold px-8 md:px-10 py-2 md:py-2.5 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#FF6A00]/30"
+            variants={fadeInUp}
+          >
+            Nous Rejoindre
+          </motion.button>
         </div>
       </motion.div>
     </section>
