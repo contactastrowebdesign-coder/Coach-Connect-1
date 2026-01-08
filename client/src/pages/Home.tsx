@@ -267,16 +267,16 @@ function ServicesSection() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-4 grid-rows-2 gap-6 auto-rows-[200px]">
+        <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 md:auto-rows-[200px]">
           {services.map((service, index) => (
             <motion.div
               key={service.id}
               data-testid={`card-service-${service.id}`}
               className={`
-                relative p-8 rounded-2xl bg-[#2a2a2a]/80 backdrop-blur-sm border border-[#FF6A00]/20 
+                relative p-6 md:p-8 rounded-2xl bg-[#2a2a2a]/80 backdrop-blur-sm border border-[#FF6A00]/20 
                 hover:border-[#FF6A00]/50 transition-all duration-300 group overflow-hidden
-                ${service.cols === 2 ? 'col-span-2' : 'col-span-1'}
-                ${service.rows === 2 ? 'row-span-2' : 'row-span-1'}
+                ${service.cols === 2 ? 'md:col-span-2' : 'md:col-span-1'}
+                ${service.rows === 2 ? 'md:row-span-2' : 'md:row-span-1'}
               `}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
